@@ -307,6 +307,21 @@ RSpec.describe Altertable::Lakehouse::Client do
 
       expect(request.to_h).to include(params: { "min_age" => 25 })
     end
+
+    it "serializes the query timeout" do
+      request = Altertable::Lakehouse::Models::QueryRequest.new(
+        statement: "SELECT 1",
+        query_timeout_seconds: 120
+      )
+
+      expect(request.to_h).to include(query_timeout_seconds: 120)
+    end
+
+    it "omits the query timeout when not given" do
+      request = Altertable::Lakehouse::Models::QueryRequest.new(statement: "SELECT 1")
+
+      expect(request.to_h).not_to have_key(:query_timeout_seconds)
+    end
   end
 
   # ── custom headers ───────────────────────────────────────────────────────────

@@ -46,6 +46,7 @@ module Altertable
         attr_reader query_id: String?
         attr_reader cache: bool?
         attr_reader params: (::Hash[String, untyped] | ::Array[untyped])?
+        attr_reader query_timeout_seconds: Integer?
 
         def initialize: (
           statement: String,
@@ -62,7 +63,8 @@ module Altertable
           ?requested_by: String?,
           ?query_id: String?,
           ?cache: bool?,
-          ?params: (::Hash[String, untyped] | ::Array[untyped])?
+          ?params: (::Hash[String, untyped] | ::Array[untyped])?,
+          ?query_timeout_seconds: Integer?
         ) -> void
 
         def to_h: () -> ::Hash[Symbol, untyped]

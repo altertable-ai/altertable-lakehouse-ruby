@@ -54,9 +54,9 @@ module Altertable
       end
 
       class QueryRequest < Request
-        attr_reader :statement, :catalog, :schema, :session_id, :compute_size, :sanitize, :limit, :offset, :timezone, :ephemeral, :visible, :requested_by, :query_id, :cache, :params
+        attr_reader :statement, :catalog, :schema, :session_id, :compute_size, :sanitize, :limit, :offset, :timezone, :ephemeral, :visible, :requested_by, :query_id, :cache, :params, :query_timeout_seconds
 
-        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, compute_size: nil, sanitize: nil, limit: nil, offset: nil, timezone: nil, ephemeral: nil, visible: nil, requested_by: nil, query_id: nil, cache: nil, params: nil)
+        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, compute_size: nil, sanitize: nil, limit: nil, offset: nil, timezone: nil, ephemeral: nil, visible: nil, requested_by: nil, query_id: nil, cache: nil, params: nil, query_timeout_seconds: nil)
           @statement = statement
           @catalog = catalog
           @schema = schema
@@ -72,6 +72,7 @@ module Altertable
           @query_id = query_id
           @cache = cache
           @params = params
+          @query_timeout_seconds = query_timeout_seconds
         end
 
         def to_h
@@ -90,6 +91,7 @@ module Altertable
           h[:query_id] = @query_id if @query_id
           h[:cache] = @cache unless @cache.nil?
           h[:params] = @params unless @params.nil?
+          h[:query_timeout_seconds] = @query_timeout_seconds if @query_timeout_seconds
           h
         end
       end
