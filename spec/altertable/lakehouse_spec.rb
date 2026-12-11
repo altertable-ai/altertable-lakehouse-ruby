@@ -492,7 +492,7 @@ RSpec.describe Altertable::Lakehouse::Client do
   # ── #cancel_query ────────────────────────────────────────────────────────────
 
   describe "#cancel_query" do
-    it "returns cancelled: false when session_id does not match" do
+    it "ignores a legacy session ID on servers with ID-only cancellation" do
       query_id = SecureRandom.uuid
       session_id = SecureRandom.uuid
 
@@ -503,10 +503,10 @@ RSpec.describe Altertable::Lakehouse::Client do
       ).to_a
 
       resp = client.cancel_query(query_id, session_id: "wrong-session")
-      expect(resp.cancelled).to be false
+      expect(resp.cancelled).to be true
     end
 
-    it "returns cancelled: true when session_id matches" do
+    it "cancels using only the query ID" do
       query_id = SecureRandom.uuid
       session_id = SecureRandom.uuid
 
@@ -516,7 +516,7 @@ RSpec.describe Altertable::Lakehouse::Client do
         session_id: session_id
       ).to_a
 
-      resp = client.cancel_query(query_id, session_id: session_id)
+      resp = client.cancel_query(query_id)
       expect(resp.cancelled).to be true
     end
   end

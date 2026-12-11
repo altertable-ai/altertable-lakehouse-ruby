@@ -180,19 +180,23 @@ end
 
 ### `get_query`
 
-Retrieves information about a query execution.
+Retrieves information about a query execution. Progress is decoded from the response's
+top-level fields; finished queries may omit it. A newly submitted query can return
+404 before its log is recorded, so polling callers should retry that case.
 
 ```ruby
 info = client.get_query("query-uuid")
-puts info.state # e.g. "RUNNING", "COMPLETED"
+puts info.client_interface # "HTTP", "ArrowFlightSQL", or "Postgres"
+puts info.progress&.percentage # nil when no progress estimate is available
 ```
 
 ### `cancel_query`
 
-Cancels a running query.
+Cancels a running query by ID. The optional `session_id:` keyword remains
+available for older servers that require it.
 
 ```ruby
-client.cancel_query("query-uuid", session_id: "session-123")
+client.cancel_query("query-uuid")
 ```
 
 ### `validate`

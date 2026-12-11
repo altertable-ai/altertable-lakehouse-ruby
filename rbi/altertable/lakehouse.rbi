@@ -140,8 +140,8 @@ module Altertable
       sig { params(query_id: String, headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::QueryLogResponse) }
       def get_query(query_id, headers: {}); end
 
-      sig { params(query_id: String, session_id: String, headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::CancelQueryResponse) }
-      def cancel_query(query_id, session_id:, headers: {}); end
+      sig { params(query_id: String, session_id: T.nilable(String), headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::CancelQueryResponse) }
+      def cancel_query(query_id, session_id: nil, headers: {}); end
 
       sig do
         params(
@@ -893,6 +893,9 @@ module Altertable
           ).returns(::Altertable::Lakehouse::Adapters::Response)
         end
         def stream_post(client, path, body:, params:, &block); end
+
+        sig { params(path: String).returns(String) }
+        def request_url(path); end
 
         sig { params(resp: T.untyped).returns(::Altertable::Lakehouse::Adapters::Response) }
         def wrap_response(resp); end

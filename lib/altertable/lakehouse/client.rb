@@ -125,8 +125,9 @@ module Altertable
       end
 
       # DELETE /query/:query_id
-      def cancel_query(query_id, session_id:, headers: {})
-        resp = request(:delete, "/query/#{query_id}", query: { session_id: session_id }, headers: headers)
+      def cancel_query(query_id, session_id: nil, headers: {})
+        params = session_id.nil? ? {} : { session_id: session_id }
+        resp = request(:delete, "/query/#{query_id}", query: params, headers: headers)
         Models::CancelQueryResponse.from_h(resp)
       end
 

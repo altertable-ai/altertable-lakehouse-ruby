@@ -98,7 +98,7 @@ module Altertable
         end
 
         def get(path, body: nil, params: {}, headers: {}, &_block) # rubocop:disable Lint/UnusedMethodArgument
-          resp = @client.with(headers: headers).get(path, params: params)
+          resp = @client.with(headers: headers).get(request_url(path), params: params)
           wrap_response(resp)
         end
 
@@ -107,22 +107,27 @@ module Altertable
           if block_given?
             stream_post(client, path, body: body, params: params, &)
           else
-            resp = client.post(path, body: body, params: params)
+            resp = client.post(request_url(path), body: body, params: params)
             wrap_response(resp)
           end
         end
 
         def delete(path, body: nil, params: {}, headers: {}, &_block) # rubocop:disable Lint/UnusedMethodArgument
-          resp = @client.with(headers: headers).delete(path, params: params)
+          resp = @client.with(headers: headers).delete(request_url(path), params: params)
           wrap_response(resp)
         end
 
         private
 
+        # The stream plugin drops the base_url origin for all requests, even
+        # when this particular call is not streaming.
+        def request_url(path)
+          "#{@base_url.to_s.chomp('/')}#{path}"
+        end
+
         # Yields body chunks as they arrive instead of buffering the body.
         def stream_post(client, path, body:, params:, &block)
-          # The stream plugin drops the base_url origin, so pass a full URL.
-          url = "#{@base_url.to_s.chomp('/')}#{path}"
+          url = request_url(path)
           # It also sets a 60s operation timeout, so restore the configured
           # one. operation_timeout bounds each wait on the socket (a late
           # response or a stalled stream), like Net::HTTP's read_timeout. The
