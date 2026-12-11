@@ -26,6 +26,13 @@ All notable changes to this project will be documented in this file.
 * `QueryResult#columns` and `query_all[:columns]` return typed column descriptors again instead of bare names; rows stay keyed by column name.
 * A malformed `/query` column line (anything other than an array of `{ "name", "type" }` string objects) now raises `ParseError` instead of passing through untyped.
 
+## [0.10.2](https://github.com/altertable-ai/altertable-lakehouse-ruby/compare/altertable-lakehouse/v0.10.1...altertable-lakehouse/v0.10.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **query:** align management transport with spec v0.14.0 ([#69](https://github.com/altertable-ai/altertable-lakehouse-ruby/issues/69)) ([e3da140](https://github.com/altertable-ai/altertable-lakehouse-ruby/commit/e3da1406381efcd6c8dba5fb3cef5c8db3b7851a))
+
 ## [0.10.1](https://github.com/altertable-ai/altertable-lakehouse-ruby/compare/altertable-lakehouse/v0.10.0...altertable-lakehouse/v0.10.1) (2026-12-07)
 
 
