@@ -157,13 +157,14 @@ module Altertable
       end
 
       # POST /explain
-      def explain(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, headers: {})
+      def explain(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, params: nil, headers: {})
         req = Models::ExplainRequest.new(
           statement: statement,
           catalog: catalog,
           schema: schema,
           session_id: session_id,
-          include_plan: include_plan
+          include_plan: include_plan,
+          params: params
         )
         resp = request(:post, "/explain", body: req.to_h, headers: headers)
         Models::ExplainResponse.from_h(resp)

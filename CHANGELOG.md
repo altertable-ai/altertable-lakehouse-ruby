@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+* Pass named or positional bind values to `client.explain` with `params:`.
 * Support named and positional bind values through `QueryRequest#params`.
 * `ColumnDescriptor` value objects (`Data`) for query columns, with `name` and `type` readers.
 * `QueryLogResponse` exposes `threads`, `fingerprint`, `session_catalog`, and `session_schema`.

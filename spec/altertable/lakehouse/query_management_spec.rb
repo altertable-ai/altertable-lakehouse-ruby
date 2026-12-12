@@ -65,6 +65,18 @@ RSpec.describe Altertable::Lakehouse::Client, "query management transport" do
 
   after { @server&.stop }
 
+  it "sends explain bindings separately from the original SQL" do
+    statement = "SELECT $region WHERE $active OR $cutoff IS NULL"
+    params = { "region" => "Côte d'Ivoire", "active" => false, "cutoff" => nil }
+    client = serve({ statement: statement, tables: [] }, :net_http)
+
+    client.explain(statement: statement, params: params, include_plan: true)
+
+    line, _, body = request
+    expect(line).to eq("POST /explain HTTP/1.1")
+    expect(JSON.parse(body)).to eq("statement" => statement, "params" => params, "include_plan" => true)
+  end
+
   %i[faraday httpx net_http].each do |adapter|
     context "with #{adapter}" do
       it "cancels using only the query ID, forwarding authentication and custom headers" do

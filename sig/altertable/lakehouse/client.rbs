@@ -85,6 +85,7 @@ module Altertable
         ?schema: String?,
         ?session_id: String?,
         ?include_plan: bool?,
+        ?params: (::Hash[String, untyped] | ::Array[untyped])?,
         ?headers: ::Hash[String, String]
       ) -> Models::ExplainResponse
 

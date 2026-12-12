@@ -264,14 +264,15 @@ module Altertable
       end
 
       class ExplainRequest < Request
-        attr_reader :statement, :catalog, :schema, :session_id, :include_plan
+        attr_reader :statement, :catalog, :schema, :session_id, :include_plan, :params
 
-        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil)
+        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, params: nil)
           @statement = statement
           @catalog = catalog
           @schema = schema
           @session_id = session_id
           @include_plan = include_plan
+          @params = params
         end
 
         def to_h
@@ -280,6 +281,7 @@ module Altertable
           h[:schema] = @schema if @schema
           h[:session_id] = @session_id if @session_id
           h[:include_plan] = @include_plan unless @include_plan.nil?
+          h[:params] = @params unless @params.nil?
           h
         end
       end

@@ -173,10 +173,11 @@ module Altertable
           schema: T.nilable(String),
           session_id: T.nilable(String),
           include_plan: T.nilable(T::Boolean),
+          params: T.nilable(T.any(T::Hash[String, T.untyped], T::Array[T.untyped])),
           headers: T::Hash[String, String]
         ).returns(::Altertable::Lakehouse::Models::ExplainResponse)
       end
-      def explain(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, headers: {}); end
+      def explain(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, params: nil, headers: {}); end
 
       private
 
@@ -643,16 +644,20 @@ module Altertable
         sig { returns(T.nilable(T::Boolean)) }
         def include_plan; end
 
+        sig { returns(T.nilable(T.any(T::Hash[String, T.untyped], T::Array[T.untyped]))) }
+        def params; end
+
         sig do
           params(
             statement: String,
             catalog: T.nilable(String),
             schema: T.nilable(String),
             session_id: T.nilable(String),
-            include_plan: T.nilable(T::Boolean)
+            include_plan: T.nilable(T::Boolean),
+            params: T.nilable(T.any(T::Hash[String, T.untyped], T::Array[T.untyped]))
           ).void
         end
-        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil); end
+        def initialize(statement:, catalog: nil, schema: nil, session_id: nil, include_plan: nil, params: nil); end
 
         sig { returns(T::Hash[Symbol, T.untyped]) }
         def to_h; end

@@ -224,7 +224,8 @@ Returns scan estimates for a SQL statement without executing it.
 
 ```ruby
 resp = client.explain(
-  statement: "SELECT * FROM users WHERE age > 25",
+  statement: "SELECT * FROM users WHERE age > $min_age",
+  params: { "min_age" => 25 },
   include_plan: true
 )
 

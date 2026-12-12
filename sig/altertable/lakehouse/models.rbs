@@ -206,13 +206,15 @@ module Altertable
         attr_reader schema: String?
         attr_reader session_id: String?
         attr_reader include_plan: bool?
+        attr_reader params: (::Hash[String, untyped] | ::Array[untyped])?
 
         def initialize: (
           statement: String,
           ?catalog: String?,
           ?schema: String?,
           ?session_id: String?,
-          ?include_plan: bool?
+          ?include_plan: bool?,
+          ?params: (::Hash[String, untyped] | ::Array[untyped])?
         ) -> void
 
         def to_h: () -> ::Hash[Symbol, untyped]
