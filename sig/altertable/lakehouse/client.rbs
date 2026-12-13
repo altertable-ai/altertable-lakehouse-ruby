@@ -131,7 +131,7 @@ module Altertable
     end
 
     class QueryResult
-      include Enumerable
+      include Enumerable[untyped]
 
       @enum: Enumerator[untyped, untyped]
       @metadata: untyped

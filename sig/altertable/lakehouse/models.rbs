@@ -9,7 +9,7 @@ module Altertable
         attr_reader payload: ::Hash[untyped, untyped] | ::Array[::Hash[untyped, untyped]]
 
         def initialize: ((::Hash[untyped, untyped] | ::Array[::Hash[untyped, untyped]]) payload) -> void
-        def to_h: () -> ::Hash[untyped, untyped] | ::Array[::Hash[untyped, untyped]]
+        def to_h: () -> (::Hash[untyped, untyped] | ::Array[::Hash[untyped, untyped]])
       end
 
       class AppendResponse < Request
