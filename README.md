@@ -184,16 +184,10 @@ Retrieves information about a query execution. Progress is decoded from the resp
 top-level fields; finished queries may omit it. A newly submitted query can return
 404 before its log is recorded, so polling callers should retry that case.
 
-Pass `live: true` when polling progress: the server then answers from running and recently
-finished queries only and never searches the query history, so a query that has not started yet
-returns 404 without using any compute.
-
 ```ruby
 info = client.get_query("query-uuid")
 puts info.client_interface # "HTTP", "ArrowFlightSQL", or "Postgres"
 puts info.progress&.percentage # nil when no progress estimate is available
-
-progress = client.get_query("query-uuid", live: true)
 ```
 
 ### `cancel_query`
