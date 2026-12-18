@@ -58,7 +58,7 @@ module Altertable
         ?headers: ::Hash[String, String]
       ) -> untyped
 
-      def get_query: (String query_id, ?headers: ::Hash[String, String]) -> Models::QueryLogResponse
+      def get_query: (String query_id, ?live: bool?, ?headers: ::Hash[String, String]) -> Models::QueryLogResponse
 
       def cancel_query: (String query_id, ?session_id: String?, ?headers: ::Hash[String, String]) -> Models::CancelQueryResponse
 
