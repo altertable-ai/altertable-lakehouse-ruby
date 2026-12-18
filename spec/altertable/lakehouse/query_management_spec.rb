@@ -114,6 +114,14 @@ RSpec.describe Altertable::Lakehouse::Client, "query management transport" do
         expect(log.session_id).to be_nil
       end
 
+      it "asks for a live-only lookup when polling progress" do
+        serve(query_log, adapter).get_query(query_id, live: true)
+
+        uri = URI.parse(request.first.split(" ")[1])
+        expect(uri.path).to eq("/query/#{query_id}")
+        expect(URI.decode_www_form(uri.query)).to eq([["live", "true"]])
+      end
+
       it "retains the base URL and JSON body for non-streaming POST requests" do
         client = serve({ valid: true, statement: "SELECT 1", connections_errors: {} }, adapter)
         result = client.validate(statement: "SELECT 1")

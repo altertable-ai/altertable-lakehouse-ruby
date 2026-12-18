@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 * Support named and positional bind values through `QueryRequest#params`.
 * `ColumnDescriptor` value objects (`Data`) for query columns, with `name` and `type` readers.
 * `QueryLogResponse` exposes `threads`, `fingerprint`, `session_catalog`, and `session_schema`.
+* `get_query` accepts `live:` to poll progress without searching the query history.
 
 ### Changed
 

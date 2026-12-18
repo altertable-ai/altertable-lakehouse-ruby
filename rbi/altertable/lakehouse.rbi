@@ -137,8 +137,8 @@ module Altertable
       end
       def upsert(catalog:, schema:, table:, primary_key:, file_io:, headers: {}); end
 
-      sig { params(query_id: String, headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::QueryLogResponse) }
-      def get_query(query_id, headers: {}); end
+      sig { params(query_id: String, live: T.nilable(T::Boolean), headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::QueryLogResponse) }
+      def get_query(query_id, live: nil, headers: {}); end
 
       sig { params(query_id: String, session_id: T.nilable(String), headers: T::Hash[String, String]).returns(::Altertable::Lakehouse::Models::CancelQueryResponse) }
       def cancel_query(query_id, session_id: nil, headers: {}); end

@@ -119,8 +119,9 @@ module Altertable
       end
 
       # GET /query/:query_id
-      def get_query(query_id, headers: {})
-        resp = request(:get, "/query/#{query_id}", headers: headers)
+      def get_query(query_id, live: nil, headers: {})
+        params = live.nil? ? {} : { live: live }
+        resp = request(:get, "/query/#{query_id}", query: params, headers: headers)
         Models::QueryLogResponse.from_h(resp)
       end
 
