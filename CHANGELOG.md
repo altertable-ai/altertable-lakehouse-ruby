@@ -27,6 +27,13 @@ All notable changes to this project will be documented in this file.
 * `QueryResult#columns` and `query_all[:columns]` return typed column descriptors again instead of bare names; rows stay keyed by column name.
 * A malformed `/query` column line (anything other than an array of `{ "name", "type" }` string objects) now raises `ParseError` instead of passing through untyped.
 
+## [0.11.0](https://github.com/altertable-ai/altertable-lakehouse-ruby/compare/altertable-lakehouse/v0.10.2...altertable-lakehouse/v0.11.0) (2026-12-18)
+
+
+### Features
+
+* **query:** accept live: on get_query to poll without searching the query history ([#71](https://github.com/altertable-ai/altertable-lakehouse-ruby/issues/71)) ([e077edb](https://github.com/altertable-ai/altertable-lakehouse-ruby/commit/e077edb8cf3c41746bac1e80ae1064b3755d7556))
+
 ## [0.10.2](https://github.com/altertable-ai/altertable-lakehouse-ruby/compare/altertable-lakehouse/v0.10.1...altertable-lakehouse/v0.10.2) (2026-12-11)
 
 
