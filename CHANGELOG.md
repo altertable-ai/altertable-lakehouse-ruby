@@ -157,6 +157,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Documentation
+
+- Align the pinned spec with v0.15.0 and document `4XL` deprecation: the server runs it as `3XL` (128 threads). Preserve existing wire compatibility.
+
 ### Changed
 - **BREAKING**: Removed per-request credential overrides from all client methods to comply with v0.3.0 specs. Authentication must now be configured at initialization time.
 
